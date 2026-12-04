@@ -1,13 +1,13 @@
 # [Local] Clairveil v0.6.1 단독 인출 실험 (2026-10-23)
 
-> Clairveil v0.6.1을 이 머신의 로컬 체인에서 돌린 기록입니다. Maroo 테스트넷 노드는 Clairveil v0.3.0을 쓰고, 테스트넷 결과는 A 증거 목록 1절에 있습니다. 이 레포의 로컬 실행(`pnpm a:local`)은 v0.4.0에 고정되어 있고, 이 실험은 `.work/` 아래 따로 받은 v0.6.1로 했습니다. 원본 로그는 레포에 올리지 않았습니다(`.work/clairveil-v0.6.1-notes/`).
+> Clairveil v0.6.1을 이 머신의 로컬 체인에서 실행한 기록입니다. Maroo 테스트넷 노드는 Clairveil v0.3.0을 쓰고, 테스트넷 결과는 A 증거 목록 1절에 있습니다. 이 리포지토리의 로컬 실행(`pnpm a:local`)은 v0.4.0에 고정되어 있고, 이 실험은 `.work/` 아래 따로 받은 v0.6.1로 했습니다. 원본 로그는 리포지토리에 올리지 않았습니다(`.work/clairveil-v0.6.1-notes/`).
 
 단독으로 보낸 차폐 인출은 Clairveil v0.6.1에서 `merkle root snapshot re-registration is inconsistent` 없이 세 번 모두 code 0으로 블록에 들어갔고, 받는 계정 잔액이 그만큼 늘었습니다. 같은 블록 우회는 필요하지 않아 실행하지 않았습니다. `[Local]`
 
 ## 1. 환경
 
 - Clairveil: 태그 `v0.6.1`, 커밋 `fad307abddd0daa1c880f2e423668f5c58a0e578`. 위치 `.work/clairveil-v0.6.1/`. `git rev-parse HEAD`로 확인했습니다(2026-10-23 13:2x UTC).
-- Go: `go version go1.27.1 linux/amd64`. 레포 `go.mod`의 요구 버전은 `go 1.25.13`입니다.
+- Go: `go version go1.27.1 linux/amd64`. 리포지토리 `go.mod`의 요구 버전은 `go 1.25.13`입니다.
 - 체인 ID `v061-local-1`, 노드 한 개, 기본 포트(26657, 26656, 1317, 9090). 시작 전 `ss -ltn`에서 네 포트가 비어 있었습니다. 끝낸 뒤 `ss -ltn`과 `pgrep`으로 같은 포트에 듣는 프로세스와 `clairveild` 프로세스가 없는 것을 확인했습니다(13:32 UTC).
 - 테스트넷, `testnet.env`, 키 파일은 쓰지 않았습니다. `vendor/clairveil`, `.work/prebuilt/`, git이 추적하는 파일은 건드리지 않았고 커밋도 하지 않았습니다.
 
@@ -53,30 +53,30 @@
 ## 4. 같은 블록 우회와 스모크 스크립트
 
 - 같은 블록 우회(0 노트 예치를 먼저 mempool에 넣고 인출을 같은 블록에 넣는 방법)는 단독 인출이 실패하지 않아 실행하지 않았습니다.
-- v0.6.1에는 `scripts/privacy-e2e-smoke.sh`가 없습니다. 커밋 `4b01f2a`(`chore: align release documentation and remove obsolete live tooling`)에서 지워졌고, `scripts/README.md`는 「No checked-in script currently claims to provide an end-to-end native V2 node smoke」라고 적습니다. 그래서 `wait_tx`가 `code`를 보는지 확인할 스크립트가 없습니다. `git ls-files`에서 `smoke`, `e2e`, `localnet`이 든 파일은 `scripts/privacy-batch-joinsplit-localnet.sh`(노드를 띄우지 않는 정적 검사), `cmd/clairveil-localnetload`, `cmd/clairveil-payroll/seed_localnet_notes.go`, `x/privacy/client/cli/payroll_batch_localnet_live_test.go`였고, 이 실험에서는 실행하지 않았습니다.
+- v0.6.1에는 `scripts/privacy-e2e-smoke.sh`가 없습니다. 커밋 `4b01f2a`(`chore: align release documentation and remove obsolete live tooling`)에서 지워졌고, `scripts/README.md`는 “No checked-in script currently claims to provide an end-to-end native V2 node smoke”라고 적습니다. 그래서 `wait_tx`가 `code`를 보는지 확인할 스크립트가 없습니다. `git ls-files`에서 `smoke`, `e2e`, `localnet`이 든 파일은 `scripts/privacy-batch-joinsplit-localnet.sh`(노드를 띄우지 않는 정적 검사), `cmd/clairveil-localnetload`, `cmd/clairveil-payroll/seed_localnet_notes.go`, `x/privacy/client/cli/payroll_batch_localnet_live_test.go`였고, 이 실험에서는 실행하지 않았습니다.
 - 이번 시도의 `code`는 스크립트 출력이 아니라 `clairveild query tx <해시>`로 직접 읽었습니다.
 
 ## 5. v0.4.0 단계와 달라진 점
 
 - 스모크 스크립트가 없어 CLI 문서(`docs/clairveil-cli-reference.md`, `docs/clairveil-getting-started.md`, `docs/clairveil-operations-guide.md`)를 보고 직접 이었습니다.
-- 체인 초기화에 `--audit-config`(JSON: `chain_id`, `network_nonce32`, `initial_height`, `initial_audit_key`, `circuit_set_identity`)가 필요합니다. 감사 키는 공개키와 PoP를 설정 파일에 넣는 방식이고, v0.4.0 실행기처럼 genesis의 `audit_master_pubkey`를 고치는 방식이 아닙니다. 이 파일을 만드는 명령이 v0.6.1에 없어, 레포의 공개 패키지(`x/privacy/crypto`, `x/privacy/crypto/auditfield`)를 쓰는 Go 보조 프로그램을 썼습니다. 처음에는 PoP의 network 값에 nonce를 그대로 넣어 노드가 `invalid audit key PoP`로 시작하지 못했고, `auditfield.NetworkDigest(chainID, nonce)`로 고쳐 시작했습니다.
+- 체인 초기화에 `--audit-config`(JSON: `chain_id`, `network_nonce32`, `initial_height`, `initial_audit_key`, `circuit_set_identity`)가 필요합니다. 감사 키는 공개키와 PoP를 설정 파일에 넣는 방식이고, v0.4.0 실행기처럼 genesis의 `audit_master_pubkey`를 고치는 방식이 아닙니다. 이 파일을 만드는 명령이 v0.6.1에 없어, 리포지토리의 공개 패키지(`x/privacy/crypto`, `x/privacy/crypto/auditfield`)를 쓰는 Go 보조 프로그램을 썼습니다. 처음에는 PoP의 network 값에 nonce를 그대로 넣어 노드가 `invalid audit key PoP`로 시작하지 못했고, `auditfield.NetworkDigest(chainID, nonce)`로 고쳐 시작했습니다.
 - `clairveild start`에 `--audit-config`와 `--audit-artifacts`가 필수입니다. 트랜잭션 CLI에도 같은 두 플래그와 환경 변수 `CLAIRVEIL_PRIVACY_ZK_ARTIFACT_DIR`(없으면 `is required for the audit-field V2 runtime`)가 필요합니다. 이 실험에서는 `privacy_zk_checksums.env`의 값을 환경에 올리고 `CLAIRVEIL_PRIVACY_ZK_PREFLIGHT_MODE=strict`로 두었습니다.
-- 회로는 u128 판 네 개이고 산출물을 새로 만들어야 합니다(`operations guide` 3절). 생성에 2분 40초 걸렸습니다.
+- 회로는 u128 버전 네 개이고 산출물을 새로 만들어야 합니다(`operations guide` 3절). 생성에 2분 40초 걸렸습니다.
 - 증명 시간이 짧았습니다. 예치 증명은 `took` 205ms 안팎, 인출 증명은 460ms에서 800ms였고, 명령 하나가 1초대에서 5초 안에 끝났습니다.
 - 가스는 예치가 2,796,745에서 2,868,008 근처, 인출이 2,326,716에서 2,326,822였습니다(`query block-results`의 `gas_used`). 예치 가스 한도는 `--gas 3500000`으로 통과했습니다.
-- 인출은 정확히 일치하는 노트만 쓰고(CLI 문서 7절), 0 노트 자동 예치는 이번에 필요하지 않았습니다. 시도 2의 로그 「Found 1 new note(s) in tx 9f7f…」는 직전에 내가 보낸 8 예치 tx입니다.
+- 인출은 정확히 일치하는 노트만 쓰고(CLI 문서 7절), 0 노트 자동 예치는 이번에 필요하지 않았습니다. 시도 2의 로그 “Found 1 new note(s) in tx 9f7f…”는 직전에 내가 보낸 8 예치 tx입니다.
 - tx 메시지 유형이 `/clairveil.privacy.v2.MsgDeposit`, `MsgWithdraw`입니다.
 
 ## 6. 소스에서 읽은 것 (실행으로 확인하지 않은 부분)
 
-- v0.4.0(`ca85b027`)과 v0.6.1의 `x/privacy/keeper/path_snapshot.go` 차이(`git diff`)는 `SetMerkleRootSnapshotV1`의 첫머리에 `if k.audit != nil { return fmt.Errorf("raw snapshot mutation is disabled") }`가 생긴 것입니다. 「re-registration is inconsistent」 비교 코드는 `setMerkleRootSnapshot`으로 옮겨져 남아 있습니다.
-- 이벤트 색인(`event_index.go`의 `indexPrivacyEvent`)은 `RecordCurrentMerkleRootSnapshotV1`을 부르고, 이를 부르는 쪽은 v1 `msg_server.go`(Withdraw 178행)와 `deposit.go`입니다. 이번에 쓴 `/clairveil.privacy.v2.MsgWithdraw`는 `audit_msg_server.go`의 `auditMsgServer.Withdraw`로 가고, 그 파일에는 `emitIndexedPrivacyEvent`, `indexPrivacyEvent`, `Snapshot`이 나오지 않습니다(`grep`). 문서 개선 노트 6절이 적은 「`RecordCurrentMerkleRootSnapshotV1`이 소스에 남아 있다」는 사실입니다. 다만 V2 인출이 그 함수를 지나는지는 grep으로 보이지 않았고, 실행에서는 거부가 나오지 않았습니다. 정확한 호출 경로는 추적하지 않았습니다.
+- v0.4.0(`ca85b027`)과 v0.6.1의 `x/privacy/keeper/path_snapshot.go` 차이(`git diff`)는 `SetMerkleRootSnapshotV1`의 첫머리에 `if k.audit != nil { return fmt.Errorf("raw snapshot mutation is disabled") }`가 생긴 것입니다. 're-registration is inconsistent' 비교 코드는 `setMerkleRootSnapshot`으로 옮겨져 남아 있습니다.
+- 이벤트 색인(`event_index.go`의 `indexPrivacyEvent`)은 `RecordCurrentMerkleRootSnapshotV1`을 부르고, 이를 부르는 쪽은 v1 `msg_server.go`(Withdraw 178행)와 `deposit.go`입니다. 이번에 쓴 `/clairveil.privacy.v2.MsgWithdraw`는 `audit_msg_server.go`의 `auditMsgServer.Withdraw`로 가고, 그 파일에는 `emitIndexedPrivacyEvent`, `indexPrivacyEvent`, `Snapshot`이 나오지 않습니다(`grep`). 문서 개선 노트 6절이 적은 “`RecordCurrentMerkleRootSnapshotV1`이 소스에 남아 있다”는 사실입니다. 다만 V2 인출이 그 함수를 지나는지는 grep으로 보이지 않았고, 실행에서는 거부가 나오지 않았습니다. 정확한 호출 경로는 추적하지 않았습니다.
 
 ## 7. 확인하지 못한 것
 
 - 같은 노드에서 v0.4.0 단독 인출 실패를 다시 재현하지 않았습니다. v0.4.0과의 대비는 `vendor-settlement-20260925T181924Z.md`의 기록에 의존합니다.
 - 인출 여러 건이 같은 블록에 몰리는 경우, 전송(`transfer`) 뒤의 인출, 일괄 전송 뒤의 인출은 실행하지 않았습니다.
-- 블록 시간은 기본 5초(`timeout_commit`)였고 다른 값에서는 돌려 보지 않았습니다.
+- 블록 시간은 기본 5초(`timeout_commit`)였고 다른 값에서는 실행해 보지 않았습니다.
 
 ## 8. 걸린 시간
 

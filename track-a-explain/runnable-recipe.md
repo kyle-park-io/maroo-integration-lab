@@ -10,7 +10,7 @@
 | Maroo 테스트넷 | `pnpm a:probe-kyc` | 카카오 본인 인증 증명이 있는 지갑과 없는 지갑에서 deposit이 처음 막히는 층 비교 | `[Live Testnet]` eth_call, 거부 경로 증거 |
 | Maroo 테스트넷 | `pnpm a:watch-privacy` | Privacy 준비 상태: 차폐 상태 조회 경로, proving 재료, 4층 시험, SDK 예치 준비, Privacy tx 수, 문서와 릴리스 변경. GitHub Actions가 하루 두 번 | `[Live Testnet]` 조회와 eth_estimateGas |
 | Maroo 테스트넷 | `pnpm a:probe-public` | 공개된 성공 Privacy 예치의 calldata를 다른 지갑과 블록에서 부를 때 막히는 층 | `[Live Testnet]` eth_call, eth_estimateGas |
-| Maroo 테스트넷 | `pnpm a:chain-info` | 노드 판과 빌드 의존성(Clairveil, gnark), 수수료 설정의 최소 가스 비율, EVM 단위, Privacy 프리컴파일 활성 여부 | `[Live Testnet]` Cosmos REST 조회 |
+| Maroo 테스트넷 | `pnpm a:chain-info` | 노드 버전과 빌드 의존성(Clairveil, gnark), 수수료 설정의 최소 가스 비율, EVM 단위, Privacy 프리컴파일 활성 여부 | `[Live Testnet]` Cosmos REST 조회 |
 | Maroo 테스트넷 | `pnpm explain <tx 해시>`, `pnpm explain --examples` | 실패한 tx나 호출의 오류 선택자, 계열, 전역 정책인지 컨트랙트 정책인지, 통과한 프록시 호출의 `PolicyCheckPassed`, 다음 행동 | `[Live Testnet]` 조회 |
 | 코드 대조 | `pnpm a:abi-compare` | Maroo `IPrivacy` ABI와 ClairveilJS 정식 EVM Privacy 계약(v0.3.1)의 선택자, 이벤트, 정규화 해시 | `[코드 대조]`, 체인 호출 없음 |
 | SDK와 테스트넷 조회 | `pnpm a:probe-sdk`, `pnpm a:probe-sdk --rest` | 공식 SDK(ClairveilJS)의 EVM 예치 준비가 Maroo 설정에서 어느 조회에 멈추는지. `--rest`는 Cosmos REST를 넣었을 때 증명 공급자까지 가는지 | `[코드 대조]`, 테스트넷 조회, tx 없음 |
@@ -19,13 +19,13 @@
 | Maroo 테스트넷 | `pnpm a:reject-gas` | 정책에 거부된 tx의 영수증(상태, 쓴 가스와 한도의 비율, 수수료) | `[Live Testnet]` 조회 |
 | Maroo 테스트넷 | `pnpm a:doc-claims` | 문서 개선 노트의 근거가 되는 문서 문장과 체인 동작 | `[Live Testnet]` 조회와 eth_call |
 | Clairveil 로컬 | `pnpm a:local` | 차폐 정산 전체 흐름, 역할마다 볼 수 있는 것, 제3자에게 공개되는 것 | `[Local]` |
-| Clairveil 로컬과 Maroo 테스트넷 | `pnpm a:audit-access` | 감사 키를 세 역할의 2-of-3 몫으로 나눠 두 역할이 승인한 tx의 감사 공개만 열고, 요청, 승인, 열람의 해시를 EAS 증명으로 남김 | 해독 `[Local]`, 기록 `[Live Testnet]` |
+| Clairveil 로컬과 Maroo 테스트넷 | `pnpm a:audit-access` | 감사 키를 세 역할의 2-of-3 몫으로 나눠 두 역할이 승인한 tx의 감사 공개만 열고, 요청, 승인, 열람의 해시를 EAS 증명으로 남깁니다 | 해독 `[Local]`, 기록 `[Live Testnet]` |
 
 ## 1. 준비
 
-스크립트를 돌리는 데 필요한 도구와 확인한 판을 모았습니다. 마지막 열은 그 도구를 쓰는 단계입니다.
+스크립트를 실행하는 데 필요한 도구와 확인한 버전을 모았습니다. 마지막 열은 그 도구를 쓰는 단계입니다.
 
-| 도구 | 확인한 판 | 쓰는 곳 |
+| 도구 | 확인한 버전 | 쓰는 곳 |
 | --- | --- | --- |
 | Node.js | 24.19 (24 이상 필요, TypeScript를 바로 실행) | 모든 스크립트 |
 | pnpm | 11.25 | 의존성 설치 |
@@ -50,7 +50,7 @@ pnpm test:contracts   # 금고 규칙 테스트 6개
 pnpm setup:wallets
 ```
 
-- 역할 아홉 개(구매 기업, KYB 발급자, 협력사 A, 협력사 B, 업그레이드 권한, Track C의 에이전트 지갑, 8절 통제된 열람의 내부 감사팀, 외부감사인, 규제기관)의 테스트넷 전용 지갑을 `~/.config/maroo-integration-lab/testnet.env`(권한 600)에 만듭니다. 레포 안에는 키가 들어가지 않습니다. 다른 위치를 쓰려면 `MAROO_LAB_ENV`를 지정합니다.
+- 역할 아홉 개(구매 기업, KYB 발급자, 협력사 A, 협력사 B, 업그레이드 권한, Track C의 에이전트 지갑, 8절 통제된 열람의 내부 감사팀, 외부감사인, 규제기관)의 테스트넷 전용 지갑을 `~/.config/maroo-integration-lab/testnet.env`(권한 600)에 만듭니다. 리포지토리 안에는 키가 들어가지 않습니다. 다른 위치를 쓰려면 `MAROO_LAB_ENV`를 지정합니다.
 - 화면에 나온 faucet 명령 두 줄로 구매 기업과 KYB 발급자가 각각 5,000 tOKRW를 받습니다. 정산 금고 흐름은 구매 기업 잔액이 1,000 tOKRW 이상일 때 시작합니다.
 - faucet이 `Transaction failed … reverted with the following signature:.`로 실패하면 faucet 계정이 테스트넷 전역 정책의 24시간 한도에 걸렸을 수 있습니다. `pnpm a:probe-global`로 사유와 `resetAt`(한도가 풀리는 시각, UTC 초)을 확인하고, 그 시각이 지난 뒤 다시 요청합니다(6절).
 
@@ -78,7 +78,7 @@ pnpm a:inspect
 pnpm a:probe
 ```
 
-- 예상 결과: 빈 요청과 모양을 갖춘 요청 모두 `eth_call`과 `eth_estimateGas`에서 `SDKInvalidRequest()`, 1 wei를 실은 요청은 잔액이 없으면 `insufficient balance for transfer`이고, 잔액이 있으면 같은 `SDKInvalidRequest()`입니다(2026-10-23 [기록](evidence/live/probe-first-failure-20261023T071333Z.json)). `eth_estimateGas`는 실행 뒤 전역 정책 재검사까지 평가하지만, 실행 중에 되돌려진 요청은 재검사까지 가지 않습니다. 같은 오류가 나오면 그 요청은 전역 정책 거부보다 먼저 요청 검증에서 막힌 것입니다. 유효한 증명 없이 부르므로 거부 경로 증거로만 씁니다. 외부에서 유효한 증명을 만들 proving 재료가 공개되지 않아, 이 레포가 만든 요청은 이 층까지 진단합니다. 공개된 성공 예치의 calldata로 다음 층을 확인하려면 아래 `pnpm a:probe-public`을 씁니다.
+- 예상 결과: 빈 요청과 모양을 갖춘 요청 모두 `eth_call`과 `eth_estimateGas`에서 `SDKInvalidRequest()`, 1 wei를 실은 요청은 잔액이 없으면 `insufficient balance for transfer`이고, 잔액이 있으면 같은 `SDKInvalidRequest()`입니다(2026-10-23 [기록](evidence/live/probe-first-failure-20261023T071333Z.json)). `eth_estimateGas`는 실행 뒤 전역 정책 재검사까지 평가하지만, 실행 중에 되돌려진 요청은 재검사까지 가지 않습니다. 같은 오류가 나오면 그 요청은 전역 정책 거부보다 먼저 요청 검증에서 막힌 것입니다. 유효한 증명 없이 부르므로 거부 경로 증거로만 씁니다. 외부에서 유효한 증명을 만들 proving 재료가 공개되지 않아, 이 리포지토리가 만든 요청은 이 층까지 진단합니다. 공개된 성공 예치의 calldata로 다음 층을 확인하려면 아래 `pnpm a:probe-public`을 씁니다.
 
 ```bash
 pnpm a:probe-global [보내는 주소] [받는 주소] [금액]
@@ -94,7 +94,7 @@ eth_estimateGas  거부: AnyOfRejected(...)
 ```
 
 - 결과는 그 순간의 체인 상태에 따라 달라집니다. 한도가 풀린 뒤에는 두 방법 모두 통과합니다.
-- 체인 상태와 상관없이 같은 차이를 확인하려면 `pnpm a:probe-global --over-limit`를 돌립니다. KYC 증명이 없는 구매 기업 지갑이 건당 한도(200만 OKRW)를 넘는 2,000,001 OKRW를 보내는 경우를 잔액 상태 덮어쓰기로 만들고, PCL 프록시를 거치지 않는 이체(협력사 A로)와 금고 PCL 프록시의 `fund()` 호출을 두 방법으로 견줍니다. 2026-10-23 13:24 KST의 결과는 이렇습니다 `[Live Testnet]` [기록](evidence/live/probe-global-compare-20261023T042452Z.json).
+- 체인 상태와 상관없이 같은 차이를 확인하려면 `pnpm a:probe-global --over-limit`를 실행합니다. KYC 증명이 없는 구매 기업 지갑이 건당 한도(200만 OKRW)를 넘는 2,000,001 OKRW를 보내는 경우를 잔액 상태 덮어쓰기로 만들고, PCL 프록시를 거치지 않는 이체(협력사 A로)와 금고 PCL 프록시의 `fund()` 호출을 두 방법으로 견줍니다. 2026-10-23 13:24 KST의 결과는 이렇습니다 `[Live Testnet]` [기록](evidence/live/probe-global-compare-20261023T042452Z.json).
 
 ```text
 PCL 프록시를 거치지 않는 이체 eth_call         통과
@@ -124,16 +124,16 @@ pnpm a:doc-claims
 pnpm a:probe-public [tx 해시]
 ```
 
-- 테스트넷 탐색기에 공개된 성공 Privacy 예치의 calldata(유효한 증명 포함)를 원래 지갑, 구매 기업 지갑, 지갑 파일에 있으면 인증 지갑에서 직전 블록과 최신 블록 상태로 `eth_call`과 `eth_estimateGas`만 불러, 어느 층에서 막히는지 확인합니다. 인자가 없으면 가장 최근 성공 예치를 고릅니다. 잔액은 상태 덮어쓰기로 늘리고, 인증 지갑의 주소는 사유와 인자에서도 「(비공개)」로 바꿔 남깁니다.
+- 테스트넷 탐색기에 공개된 성공 Privacy 예치의 calldata(유효한 증명 포함)를 원래 지갑, 구매 기업 지갑, 지갑 파일에 있으면 인증 지갑에서 직전 블록과 최신 블록 상태로 `eth_call`과 `eth_estimateGas`만 불러, 어느 층에서 막히는지 확인합니다. 인자가 없으면 가장 최근 성공 예치를 고릅니다. 잔액은 상태 덮어쓰기로 늘리고, 인증 지갑의 주소는 사유와 인자에서도 '(비공개)'로 바꿔 남깁니다.
 - 예상 결과(2026-10-23, 2026-09-17 블록 18351926의 예치): 원래 지갑은 직전 블록에서 통과하고 최신 블록에서 `SDKInvalidRequest()`. 구매 기업 지갑은 두 블록 모두 `EasNoAttestationReceived(구매 기업)`(Privacy 주소에 묶인 컨트랙트 정책). 인증 지갑은 직전 블록에서 `EasNoAttestationReceived`(그때는 증명이 없었음), 최신 블록에서 정책을 지나 `SDKInvalidRequest()`. `[Live Testnet]` [기록](evidence/live/probe-public-privacy-20261023T064628Z.json)
 
 ```bash
 pnpm a:watch-privacy
 ```
 
-- Maroo가 proving 재료를 공개했는지 매번 같은 값으로 확인합니다. 노드 판, Clairveil 차폐 상태 조회 경로 13개의 응답 코드, 회로 설정이 proving 산출물을 내주는지, 빈 예치 요청과 4층 시험의 사유, 공식 SDK에 Cosmos REST를 넣은 예치 준비(`pnpm a:probe-sdk --rest`, `vendor/clairveiljs` 의존성이 있을 때), Privacy 프리컴파일 tx 수와 함수별 성공 수, Maroo 문서 Privacy 페이지의 내용 해시, Clairveil 최신 릴리스, `@maroo-chain` 패키지 최신 판을 읽고, Clairveil 릴리스 압축(.tar.gz)을 모두 받아 파일마다 sha256을 테스트넷 검증 키와 견줍니다. 같은 파일이 나오면 proving 재료가 그 릴리스로 나온 것으로 보고 준비됨으로 판정합니다. 15초 안팎 걸립니다.
-- 기록은 `evidence/live/watch-privacy/<날짜>.json`에 남고, 이전 날짜의 기록과 달라진 값을 출력합니다. GitHub Actions(`.github/workflows/watch-privacy.yml`)가 하루 두 번(09:30, 13:17 KST) 같은 명령을 돌려 기록을 실행 결과에 붙이고, proving 재료가 보이면 이슈를 하나 엽니다. 저장소에 커밋하지는 않고, 기록 폴더를 Actions 캐시에 두어 다음 실행이 전날 실행의 기록과 견줍니다.
-- 예약을 두 번 둔 까닭: [GitHub 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)는 Actions 부하가 높을 때 예약 실행이 늦어지고, 부하가 아주 높으면 대기 중인 작업이 빠질 수 있다고 적습니다. 2026-10-24에는 11:37까지 예약 실행이 하나도 시작되지 않았고(Actions 기록에 schedule 실행 0건), 그날 예약 실행 두 건은 13:54와 17:54에 시작했습니다. 2026-10-25\~10-28의 예약 실행 8건은 모두 돌았고, 예약 시각보다 4시간 35분\~6시간 20분 늦게 시작해 그날 기록은 오후에 생겼습니다. 실행 기록에는 어느 예약 시각의 실행인지가 남지 않아, 워크플로가 첫 단계에서 그 실행을 시작한 예약(`github.event.schedule`)과 시작 시각을 로그와 실행 요약에 적습니다. 기록 파일 이름이 UTC 날짜라서, 같은 날 두 번째 실행은 그날 기록을 덮어쓰고 전날 기록과 견줍니다.
+- Maroo가 proving 재료를 공개했는지 매번 같은 값으로 확인합니다. 노드 버전, Clairveil 차폐 상태 조회 경로 13개의 응답 코드, 회로 설정이 proving 산출물을 내주는지, 빈 예치 요청과 4층 시험의 사유, 공식 SDK에 Cosmos REST를 넣은 예치 준비(`pnpm a:probe-sdk --rest`, `vendor/clairveiljs` 의존성이 있을 때), Privacy 프리컴파일 tx 수와 함수별 성공 수, Maroo 문서 Privacy 페이지의 내용 해시, Clairveil 최신 릴리스, `@maroo-chain` 패키지 최신 버전을 읽고, Clairveil 릴리스 압축(.tar.gz)을 모두 받아 파일마다 sha256을 테스트넷 검증 키와 견줍니다. 같은 파일이 나오면 proving 재료가 그 릴리스로 나온 것으로 보고 준비됨으로 판정합니다. 15초 안팎 걸립니다.
+- 기록은 `evidence/live/watch-privacy/<날짜>.json`에 남고, 이전 날짜의 기록과 달라진 값을 출력합니다. GitHub Actions(`.github/workflows/watch-privacy.yml`)가 하루 두 번(09:30, 13:17 KST) 같은 명령을 실행해 기록을 실행 결과에 붙이고, proving 재료가 보이면 이슈를 하나 엽니다. 저장소에 커밋하지는 않고, 기록 폴더를 Actions 캐시에 두어 다음 실행이 전날 실행의 기록과 견줍니다.
+- 예약을 두 번 둔 까닭: [GitHub 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)는 Actions 부하가 높을 때 예약 실행이 늦어지고, 부하가 아주 높으면 대기 중인 작업이 빠질 수 있다고 적습니다. 2026-10-24에는 11:37까지 예약 실행이 하나도 시작되지 않았고(Actions 기록에 schedule 실행 0건), 그날 예약 실행 두 건은 13:54와 17:54에 시작했습니다. 2026-10-25\~10-28의 예약 실행 8건은 모두 실행됐고, 예약 시각보다 4시간 35분\~6시간 20분 늦게 시작해 그날 기록은 오후에 생겼습니다. 실행 기록에는 어느 예약 시각의 실행인지가 남지 않아, 워크플로가 첫 단계에서 그 실행을 시작한 예약(`github.event.schedule`)과 시작 시각을 로그와 실행 요약에 적습니다. 기록 파일 이름이 UTC 날짜라서, 같은 날 두 번째 실행은 그날 기록을 덮어쓰고 전날 기록과 견줍니다.
 - 2026-10-23의 결과: 조회 경로 11개가 200, `privacy_scan`과 `commitment_paths_at_root`가 501, 회로 설정의 `manifest_available`이 false, SDK 예치 준비는 증명 공급자까지 갑니다. `[Live Testnet]` [첫 기록](evidence/live/watch-privacy/2026-10-23.json)
 
 ## 4. KYB 관문이 걸린 정산 금고 `[Live Testnet]`
@@ -171,7 +171,7 @@ pnpm a:kyb-gate
 | 8 회수 | 협력사 A, B의 남은 몫 0 | [0xb4c0…2cdd](https://explorer-testnet.maroo.io/tx/0xb4c0dcdb7322ce14e60ede027323f28540bc885e5864952d84c0aee70be62cdd) |
 
 - 쓴 OKRW: 구매 기업 250.06(가스 보충 120, 협력사 A가 받은 100, 가스), 발급자 8.10(가스). 발급자는 이미 잔액이 있어 가스 보충을 건너뛰었습니다.
-- 스크립트의 지갑은 tx 가스 한도를 노드 추정값의 125%로 둡니다(`shared/lib/maroo.ts`의 `walletFor`, 2026-09-27부터). 위 표의 실행은 그 전이라 통과 tx가 추정값 그대로 보내져 한도의 100%를 썼습니다. 바꾼 뒤 실행([기록](evidence/live/pcl-kyb-gate-20260927T083827Z.json))에서는 통과 tx 12건이 모두 한도의 80.0%를 썼습니다. 2026-10-23에 다시 돌린 실행([기록](evidence/live/pcl-kyb-gate-20261023T071331Z.json))도 거부 셋과 통과 하나가 같았고, 구매 기업은 128.19 OKRW, 발급자는 5.86 OKRW를 썼습니다.
+- 스크립트의 지갑은 tx 가스 한도를 노드 추정값의 125%로 둡니다(`shared/lib/maroo.ts`의 `walletFor`, 2026-09-27부터). 위 표의 실행은 그 전이라 통과 tx가 추정값 그대로 보내져 한도의 100%를 썼습니다. 바꾼 뒤 실행([기록](evidence/live/pcl-kyb-gate-20260927T083827Z.json))에서는 통과 tx 12건이 모두 한도의 80.0%를 썼습니다. 2026-10-23에 다시 한 실행([기록](evidence/live/pcl-kyb-gate-20261023T071331Z.json))도 거부 셋과 통과 하나가 같았고, 구매 기업은 128.19 OKRW, 발급자는 5.86 OKRW를 썼습니다.
 - 거부된 청구도 가스를 씁니다. 협력사 A는 60 OKRW를 받은 뒤 색인 전 청구 한 번으로 1.35 OKRW를 썼습니다(가스 한도 300,000으로 고정, 쓴 가스는 그 절반인 150,000). `[Live Testnet]` [영수증 기록](evidence/live/reject-gas-20260926T171444Z.json), 재현: `pnpm a:reject-gas` 사전 검사를 `eth_estimateGas`로 하면 이 비용을 줄일 수 있습니다.
 
 ### 단순 이체의 가스
@@ -215,10 +215,10 @@ pnpm a:local
 ```bash
 pnpm explain 0xa4c7a3b9c025ce79c25f60d3f0b6e9e11deefb4e828d1e99bd163312c8cd557f
 pnpm explain --from BUYER --to SUPPLIER_A --value 2000001 --balance 20000000
-pnpm explain --examples      # 이 레포가 겪은 실패 다섯 계열과 통과 tx 하나, 3초 안팎
+pnpm explain --examples      # 이 리포지토리가 겪은 실패 다섯 계열과 통과 tx 하나, 3초 안팎
 ```
 
-첫 명령의 출력입니다. 2026-10-23 16:15 KST에 돌렸습니다 `[Live Testnet]` [기록](evidence/live/explain-examples-20261023T071511Z.json).
+첫 명령의 출력입니다. 2026-10-23 16:15 KST에 실행했습니다 `[Live Testnet]` [기록](evidence/live/explain-examples-20261023T071511Z.json).
 
 ```text
 tx         0xa4c7…557f   블록 19111569   reverted   가스 150,000 / 300,000 (50.0%)
@@ -229,7 +229,7 @@ tx         0xa4c7…557f   블록 19111569   reverted   가스 150,000 / 300,000
 다음 행동  보내는 주소에 이 정책이 요구하는 스키마의 색인된 증명이 없습니다(주소 0x9D13…67Bb). 증명을 발급하고 indexAttestation으로 색인한 뒤 다시 보냅니다.
 ```
 
-- 금고의 `NotBuyer()` 같은 컨트랙트 오류는 `pnpm bootstrap`이 `out/`에 만든 금고 ABI로 풉니다. 다른 컨트랙트의 오류는 `--abi <ABI나 forge 산출물 JSON>`으로 넘깁니다. ABI에 없는 오류는 원시 데이터를 그대로 남기고 「해석되지 않음」으로 적습니다.
+- 금고의 `NotBuyer()` 같은 컨트랙트 오류는 `pnpm bootstrap`이 `out/`에 만든 금고 ABI로 풉니다. 다른 컨트랙트의 오류는 `--abi <ABI나 forge 산출물 JSON>`으로 넘깁니다. ABI에 없는 오류는 원시 데이터를 그대로 남기고 '해석되지 않음'으로 적습니다.
 - 계열과 판별 순서는 [가이드 6절](integration-guide.md#6-판정과-실패-진단)에 있습니다.
 
 아래는 실행 중 만나는 증상마다 원인과 할 일을 모은 표입니다.
