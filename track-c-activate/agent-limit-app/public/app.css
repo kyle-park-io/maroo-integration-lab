@@ -130,7 +130,7 @@ input::placeholder { color: #8a92a3; font-weight: 400; font-size: 15px; }
 .foot { border-top: 1px solid var(--rule); }
 .foot-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding-top: 18px; padding-bottom: 28px; font-size: 13px; color: var(--muted); }
 
-@media (max-width: 900px) {
+@media (max-width: 767.98px) {
   .wrap { padding: 0 16px; }
   .board { grid-template-columns: 1fr; gap: 28px; }
   .owner { padding: 22px 18px 18px; }
